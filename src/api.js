@@ -54,7 +54,9 @@ router.get('/tram', async (req, res, next) => {
       // FR-12: Tính xu hướng so với 5 phút trước (hoặc bản ghi gần mốc 5p nhất)
       let xuHuong = 'Không đổi';
       let chenhLech5p = 0;
-      if (cuoi) {
+      const isRealDisconnected = t._id === 'TR01' && mat;
+
+      if (cuoi && !isRealDisconnected) {
         const banGhi5p = await BanGhi.findOne({
           ma_tram: t._id,
           thoi_diem_do: { $lte: tg5p },
@@ -68,13 +70,16 @@ router.get('/tram', async (req, res, next) => {
         }
       }
 
+      // Khi trạm thật TR01 mất kết nối / chưa nhận được dữ liệu mới → đưa dữ liệu hiển thị về 0
+      const mucNuocHienThi = isRealDisconnected ? 0 : (cuoi ? cuoi.muc_nuoc : null);
+
       return {
         ma_tram: t._id,
         ten_vi_tri: t.ten_vi_tri,
         vi_do: t.vi_do,
         kinh_do: t.kinh_do,
         khu_vuc: t.khu_vuc,
-        muc_nuoc: cuoi ? cuoi.muc_nuoc : null,
+        muc_nuoc: mucNuocHienThi,
         thoi_diem_do: cuoi ? cuoi.thoi_diem_do : null,
         trang_thai_ket_noi: mat ? 'Mất kết nối' : 'Đang kết nối',
         co_dang_nhanh: dangNhanh,

@@ -42,7 +42,8 @@ export function renderStationsList(du) {
     else { lop = 'chuachon'; nhan = 'Chưa chọn xe'; lopBadge = 'chuachon'; }
 
     const names = parseStationName(t);
-    const h = t.muc_nuoc == null ? '—' : Math.round(t.muc_nuoc);
+    const isRealDisconnected = (t.ma_tram === 'TR01' && mat);
+    const h = isRealDisconnected ? 0 : (t.muc_nuoc == null ? '—' : Math.round(t.muc_nuoc));
 
     // FR-12: Xu hướng nước so với 5 phút trước
     let trendHtml = '';
@@ -160,15 +161,16 @@ export function renderDrawerContent(t, du) {
   if (!drawer) return;
 
   const mat = t.trang_thai_ket_noi === 'Mất kết nối';
+  const isRealDisconnected = (t.ma_tram === 'TR01' && mat);
 
   let lop, nhan;
-  if (mat) { lop = 'matketnoi'; nhan = 'Mất kết nối – dữ liệu cũ'; }
+  if (mat) { lop = 'matketnoi'; nhan = isRealDisconnected ? 'Mất kết nối' : 'Mất kết nối – dữ liệu cũ'; }
   else if (t.muc_canh_bao) { lop = LOP[t.muc_canh_bao]; nhan = t.muc_canh_bao; }
   else { lop = 'chuachon'; nhan = 'Chưa chọn loại xe'; }
 
   const names = parseStationName(t);
-  const h = t.muc_nuoc == null ? '—' : t.muc_nuoc.toFixed(1);
-  const msg = ALERT_MSG[nhan] || '';
+  const h = isRealDisconnected ? '0.0' : (t.muc_nuoc == null ? '—' : t.muc_nuoc.toFixed(1));
+  const msg = ALERT_MSG[mat ? 'Mất kết nối – dữ liệu cũ' : nhan] || ALERT_MSG[nhan] || '';
 
   // Chi tiết loại xe & Ngưỡng
   let xeLabel = null;
@@ -183,7 +185,9 @@ export function renderDrawerContent(t, du) {
 
   // Thông điệp ngưỡng động (BRULE-03 & C-08: không dùng chữ an toàn đứng riêng)
   let calloutMsg = '';
-  if (mat) {
+  if (isRealDisconnected) {
+    calloutMsg = 'Trạm thật mất kết nối WiFi hoặc chưa nhận được dữ liệu mới. Dữ liệu hiển thị tạm đưa về 0 cm cho đến khi nhận được dữ liệu mới.';
+  } else if (mat) {
     calloutMsg = 'Chưa nhận được dữ liệu mới từ trạm đo. Không thể đánh giá mức rủi ro hiện tại.';
   } else if (t.muc_nuoc == null) {
     calloutMsg = 'Trạm chưa có dữ liệu quan trắc mực nước.';
@@ -204,16 +208,18 @@ export function renderDrawerContent(t, du) {
   // Vị trí con trỏ gauge trên thang đo 0 - 55+ cm
   const maxScale = 55;
   let gaugePercent = 0;
-  if (t.muc_nuoc != null) {
+  if (!isRealDisconnected && t.muc_nuoc != null) {
     gaugePercent = Math.min(100, Math.max(0, (t.muc_nuoc / maxScale) * 100));
   }
-  const pinColor = MAU[nhan] || '#94a3b8';
+  const pinColor = MAU[mat ? 'Mất kết nối – dữ liệu cũ' : nhan] || MAU[nhan] || '#94a3b8';
 
   // FR-12: Xu hướng 5 phút
-  const trendText = t.xu_huong || 'Không đổi';
-  const trendSub = (typeof t.chenh_lech_5p === 'number' && t.chenh_lech_5p !== 0)
-    ? ' (' + (t.chenh_lech_5p > 0 ? '+' : '') + t.chenh_lech_5p + ' cm so với 5p trước)'
-    : ' (so với 5p trước)';
+  const trendText = isRealDisconnected ? 'Không đổi' : (t.xu_huong || 'Không đổi');
+  const trendSub = isRealDisconnected
+    ? ' (trạm mất kết nối)'
+    : ((typeof t.chenh_lech_5p === 'number' && t.chenh_lech_5p !== 0)
+        ? ' (' + (t.chenh_lech_5p > 0 ? '+' : '') + t.chenh_lech_5p + ' cm so với 5p trước)'
+        : ' (so với 5p trước)');
 
   let trendBadgeClass = 'trend-stable';
   if (trendText === 'Đang lên' || trendText === 'Đang dâng') trendBadgeClass = 'trend-up';
