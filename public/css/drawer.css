@@ -3,6 +3,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 .detail-drawer {
   width: 440px;
+  flex-shrink: 0;
   min-width: 320px;
   max-width: 45vw;
   background: var(--white);

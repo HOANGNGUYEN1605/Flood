@@ -1,7 +1,12 @@
 /* ══════════════════════════════════════════════════════════════════════════
    7. RESPONSIVE BREAKPOINTS
    ══════════════════════════════════════════════════════════════════════════ */
-@media (max-width: 1024px) {
+/* Ẩn thanh chuyển tab mobile trên màn hình máy tính / tablet ngang */
+.mobile-view-tabs {
+  display: none;
+}
+
+@media (max-width: 1280px) {
   .detail-drawer {
     position: fixed;
     right: 0;
@@ -9,6 +14,7 @@
     bottom: 0;
     width: 420px;
     max-width: 90vw;
+    z-index: 950;
   }
 }
 

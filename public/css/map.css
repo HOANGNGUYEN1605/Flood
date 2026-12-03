@@ -3,6 +3,8 @@
    ══════════════════════════════════════════════════════════════════════════ */
 .map-section {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -244,6 +246,7 @@
 .help-btn {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--white);
   border: 1px solid var(--gray-200);
@@ -265,6 +268,8 @@
 
 .emergency-btn {
   display: inline-flex;
+  white-space: nowrap;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
   padding: 11px 20px;
