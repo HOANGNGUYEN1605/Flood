@@ -18,12 +18,9 @@ const t0 = Date.now();
 function tinhMucNuocKichBan(maTram, s) {
   switch (maTram) {
     // TR02: Hàm Nghi – Hùng Vương (Bờ hồ Thạc Gián, Thanh Khê)
-    // Tình huống: Mức KHẨN CẤP (dao động 34 – 42 cm kèm biên độ nhiễu ±0,6 cm), dập dềnh sóng nhẹ
+    // Tình huống: Cố định 20 cm để phục vụ demo
     case 'TR02': {
-      const cycle = s % 600;
-      const base = 38 + 4 * Math.sin(cycle / 50);
-      const noise = (Math.random() - 0.5) * 1.2;
-      return Math.max(34, Math.round((base + noise) * 10) / 10);
+      return 20.0;
     }
 
     // TR03: Nguyễn Văn Linh – Hoàng Diệu (Hải Châu)
