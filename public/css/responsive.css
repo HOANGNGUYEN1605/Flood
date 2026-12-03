@@ -522,7 +522,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .sort-bar {
   background: linear-gradient(180deg, #fafbfc 0%, #f8fafc 100%);
   border-bottom: 1px solid var(--gray-100);
-  padding: 6px 20px 8px;
+  padding: 4px 14px 6px;
 }
 
 /* Area filter bar border */

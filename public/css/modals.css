@@ -748,15 +748,16 @@
 .weather-alert-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 6px;
+  margin-top: 0;
+  flex-shrink: 0;
 }
 
 .weather-hotline-link {
   color: #dc2626 !important;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  padding: 3px 9px;
+  padding: 2px 7px;
   border-radius: 6px;
   font-weight: 700 !important;
   text-decoration: none;
